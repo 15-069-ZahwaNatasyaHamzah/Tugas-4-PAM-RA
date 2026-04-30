@@ -56,7 +56,7 @@ Layer tampilan yang hanya bertugas merender UI berdasarkan state dari ViewModel:
 ---
 ## Cara Menjalankan Project
 
-1. **Persiapan Resource**: Pastikan file `Flowers.jpg` berada di folder `composeApp/src/commonMain/composeResources/drawable/`.
+1. **Persiapan Resource**: Pastikan file `profile_user.png` berada di folder `composeApp/src/commonMain/composeResources/drawable/`.
 2. **Sync Project**: Lakukan *Gradle Sync* di Android Studio.
 3. **Run**:
    - Untuk Android: Pilih modul `composeApp` lalu klik **Run**.
