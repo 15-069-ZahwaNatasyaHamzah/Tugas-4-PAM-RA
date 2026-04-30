@@ -1,65 +1,71 @@
-# MyProfileApp - Kotlin Multiplatform
+# MyProfileApp - Kotlin Multiplatform (Tugas Pengembangan Aplikasi Mobile)
 
-Aplikasi Profil interaktif yang dibangun menggunakan **Compose Multiplatform** (Kotlin Multiplatform). Proyek ini menunjukkan implementasi desain modern Android dengan arsitektur MVVM, pengelolaan state reaktif, dan fitur tema dinamis.
+Aplikasi profil interaktif yang dibangun menggunakan **Compose Multiplatform (Kotlin Multiplatform)** dengan penerapan arsitektur **MVVM (Model-View-ViewModel)**. Proyek ini menunjukkan implementasi desain modern Android dengan pengelolaan state reaktif dan fitur tema dinamis.
 
-## 🚀 Fitur Utama
+## Fitur Utama
 
-- **Model-View-ViewModel (MVVM)**: Pemisahan logika bisnis dan UI yang bersih menggunakan `ViewModel` dan `StateFlow`.
-- **Edit Profile**: Fitur untuk mengubah Nama dan Bio secara langsung dengan validasi state lokal (*State Hoisting*).
-- **Dark Mode Toggle**: Dukungan penuh untuk tema Terang (Light) dan Gelap (Dark) yang dapat diubah secara instan.
-- **Responsive UI**: Tata letak yang dioptimalkan agar tetap terlihat baik di berbagai ukuran layar, termasuk optimasi ruang untuk elemen interaktif di bagian bawah.
-- **Interactive Dialog**: Komponen informasi tambahan menggunakan `AlertDialog` Material 3.
+### 1. Tampilan Profil Interaktif
+Menampilkan informasi profil secara modern dan responsif menggunakan Material 3:
+- Informasi nama dan bio pengguna.
+- Tampilan UI yang bersih dan adaptif di berbagai ukuran layar.
+- Layout yang dioptimalkan agar elemen interaktif tetap nyaman digunakan.
 
-## 🏗️ Implementasi Arsitektur
+### 2. Fitur Edit Profile (State Hoisting)
+Pengguna dapat mengubah Nama dan Bio secara langsung:
+- Menggunakan *state hoisting* untuk mengelola input sementara.
+- Validasi state lokal sebelum data diperbarui.
+- Perubahan langsung direfleksikan ke UI secara reaktif.
 
-### 1. MVVM Pattern
-- **Model**: `ProfileUiState.kt` menyimpan data mentah seperti nama, bio, dan status UI.
-- **ViewModel**: `ProfileViewModel.kt` mengelola logika untuk memperbarui profil dan beralih tema menggunakan `MutableStateFlow`.
-- **View**: `App.kt` berisi komponen UI Compose yang mengamati (*observe*) state dari ViewModel dan bereaksi terhadap perubahan data.
+### 3. Dark Mode Toggle
+Mendukung tema terang dan gelap:
+- Pergantian tema secara instan.
+- Seluruh komponen UI menyesuaikan warna secara otomatis.
 
-### 2. State Management
-Menggunakan `collectAsStateWithLifecycle()` untuk memastikan pengamatan state yang efisien dan aman terhadap siklus hidup (*lifecycle-aware*) pada platform Android.
-
-## 🛠️ Tech Stack
-- **Language**: Kotlin
-- **Framework**: Compose Multiplatform
-- **UI Components**: Material 3
-- **Architecture**: MVVM
-- **State Flow**: Kotlin Coroutines & Flow
-- **Image Loading**: Coil 3 (KMP Support)
-
-## 🏃 Cara Menjalankan Project
-
-### Prasyarat
-- Android Studio (versi terbaru disarankan).
-- JDK 17 atau yang lebih baru.
-- Android SDK yang sudah terpasang.
-
-### Jalankan di Android
-1. Buka proyek di **Android Studio**.
-2. Tunggu proses **Gradle Sync** selesai.
-3. Pilih konfigurasi run `composeApp` di toolbar atas.
-4. Pilih emulator atau perangkat fisik Android.
-5. Klik tombol **Run** (Play Hijau).
-
-### Jalankan melalui Terminal
-Anda juga dapat menjalankan perintah berikut dari root direktori proyek:
-
-**Untuk Android:**
-```bash
-./gradlew :composeApp:installDebug
-adb shell am start -n com.example.myprofileapp/com.example.myprofileapp.MainActivity
-```
-
-**Untuk Desktop (JVM):**
-```bash
-./gradlew :composeApp:run
-```
-
-## 📂 Struktur Folder Utama
-- `composeApp/src/commonMain/kotlin/com/example/myprofileapp/`: Berisi logika UI utama dan ViewModel (Shared Code).
-- `composeApp/src/androidMain/`: Kode spesifik platform Android.
-- `shared/`: Modul untuk logika bisnis yang dibagikan antar platform.
+### 4. Interactive Dialog
+Menampilkan informasi tambahan menggunakan:
+- Komponen `AlertDialog` dari Material 3.
+- Interaksi sederhana namun informatif bagi pengguna.
 
 ---
-*Dikembangkan sebagai bagian dari Tugas Pengembangan Aplikasi Mobile.*
+
+## Implementasi MVVM Pattern
+
+Aplikasi ini menggunakan pola arsitektur MVVM untuk memisahkan logika dan tampilan:
+
+### 1. Model (UI State)
+Terletak pada `ProfileUiState.kt`, menyimpan seluruh data dan status UI:
+```kotlin
+data class ProfileUiState(
+    val name: String,
+    val bio: String,
+    val isDarkMode: Boolean,
+    val isEditing: Boolean
+)
+```
+### 2. ViewModel (`ProfileViewModel`)
+Bertindak sebagai perantara yang mengelola logika dan aliran data:
+- Menggunakan **`StateFlow`** dari Kotlin Coroutines untuk memancarkan perubahan status secara reaktif.
+- Menyediakan fungsi-fungsi aksi seperti `toggleDarkMode()`, `setEditing()`, dan `updateProfile()`.
+- Menjamin data tetap konsisten meskipun terjadi perubahan konfigurasi.
+
+### 3. View (Jetpack Compose UI)
+Layer tampilan yang hanya bertugas merender UI berdasarkan state dari ViewModel:
+- Menggunakan **`collectAsState()`** untuk mengamati perubahan data secara real-time.
+- Menerapkan komponen reusable seperti `ProfileHeader`, `ProfileCard`, dan `InfoItem`.
+
+---
+## Cara Menjalankan Project
+
+1. **Persiapan Resource**: Pastikan file `Flowers.jpg` berada di folder `composeApp/src/commonMain/composeResources/drawable/`.
+2. **Sync Project**: Lakukan *Gradle Sync* di Android Studio.
+3. **Run**:
+   - Untuk Android: Pilih modul `composeApp` lalu klik **Run**.
+   - Untuk Desktop: Jalankan perintah `./gradlew :composeApp:run` di terminal.
+
+## Dokumentasi Visual
+
+|Dark Mode | Edit Mode |
+| :---: | :---: |
+| <img width="475" height="860" alt="image" src="https://github.com/user-attachments/assets/d71b1bd1-2e9d-4cef-ba24-386366e0d007" /> | <img width="485" height="859" alt="image" src="https://github.com/user-attachments/assets/ebbe407d-dc59-4315-a127-5e3872e23229" /> |
+
+
